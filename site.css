@@ -1,0 +1,107 @@
+:root {
+  --bg-top: #efe7fb;
+  --bg-bottom: #fbe6f0;
+  --panel: #ffffff;
+  --ink: #2e2645;
+  --ink-soft: #645b7d;
+  --accent: #583ca6;
+  --accent-soft: #e9e0fa;
+  --pink: #c93d7d;
+  --line: #e6def3;
+  --radius: 24px;
+  --rounded: ui-rounded, "SF Pro Rounded", "Nunito", system-ui, -apple-system, sans-serif;
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-top: #1d1830;
+    --bg-bottom: #2a1a28;
+    --panel: #262039;
+    --ink: #f3eefc;
+    --ink-soft: #bdb3d6;
+    --accent: #c4b2ff;
+    --accent-soft: #352c55;
+    --pink: #ff8cc0;
+    --line: #3a3258;
+  }
+}
+
+* { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: var(--rounded);
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom)) fixed;
+  background-color: var(--bg-top);
+}
+
+a { color: var(--accent); font-weight: 600; }
+
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 16px; }
+
+header.site {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 20px 0;
+}
+header.site .brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--ink); font-weight: 800; font-size: 20px; }
+header.site .brand img { width: 40px; height: 40px; border-radius: 10px; }
+header.site nav { display: flex; gap: 16px; flex-wrap: wrap; }
+header.site nav a { text-decoration: none; font-weight: 700; color: var(--ink-soft); }
+header.site nav a:hover, header.site nav a[aria-current] { color: var(--accent); }
+
+.hero { text-align: center; padding: 32px 0 16px; }
+.hero .icon { width: 160px; height: 160px; border-radius: 36px; box-shadow: 0 16px 40px rgba(88, 60, 166, 0.25); }
+.hero h1 { font-size: clamp(40px, 8vw, 64px); line-height: 1.1; margin: 24px 0 8px; color: var(--accent); letter-spacing: -0.01em; }
+.hero p.lead { font-size: clamp(19px, 3vw, 23px); color: var(--ink-soft); max-width: 640px; margin: 0 auto; }
+
+.store { margin: 28px 0 8px; }
+.store .soon {
+  display: inline-block; padding: 12px 24px; border-radius: 999px;
+  background: var(--accent); color: #fff; font-weight: 800;
+}
+@media (prefers-color-scheme: dark) { .store .soon { color: #1d1830; } }
+.store small { display: block; margin-top: 10px; color: var(--ink-soft); }
+
+.shots {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  margin: 40px 0;
+}
+.shots img { width: 100%; height: auto; aspect-ratio: 1206 / 2622; border-radius: 20px; box-shadow: 0 10px 30px rgba(88, 60, 166, 0.18); display: block; }
+@media (max-width: 760px) {
+  .shots { grid-template-columns: repeat(4, 70%); overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
+  .shots img { scroll-snap-align: center; }
+}
+
+.features { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin: 24px 0 40px; }
+@media (max-width: 760px) { .features { grid-template-columns: 1fr; } }
+
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 24px;
+}
+.panel h2, .panel h3 { margin: 0 0 6px; color: var(--accent); line-height: 1.25; }
+.panel h3 { font-size: 21px; }
+.panel p { margin: 0; color: var(--ink-soft); }
+.features .panel .emoji { font-size: 32px; line-height: 1; display: block; margin-bottom: 10px; }
+
+.doc { margin: 16px 0 40px; }
+.doc h1 { color: var(--accent); font-size: clamp(32px, 6vw, 44px); line-height: 1.15; margin: 0 0 8px; }
+.doc h2 { margin: 28px 0 6px; font-size: 22px; }
+.doc p, .doc li { color: var(--ink); }
+.doc p + p { margin-top: 12px; }
+.doc ul { padding-left: 22px; margin: 8px 0; }
+.doc .updated { color: var(--ink-soft); font-size: 16px; margin-bottom: 8px; }
+
+.made-by { text-align: center; margin: 8px 0 40px; font-size: 20px; color: var(--ink-soft); }
+.made-by strong { color: var(--pink); }
+
+footer { border-top: 1px solid var(--line); padding: 24px 0 40px; color: var(--ink-soft); font-size: 15px; }
+footer nav { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 8px; }
+footer a { color: var(--ink-soft); }
