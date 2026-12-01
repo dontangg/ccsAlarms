@@ -62,11 +62,8 @@ header.site nav a:hover, header.site nav a[aria-current] { color: var(--accent);
 .hero p.lead { font-size: clamp(19px, 3vw, 23px); color: var(--ink-soft); max-width: 640px; margin: 0 auto; }
 
 .store { margin: 28px 0 8px; }
-.store .soon {
-  display: inline-block; padding: 12px 24px; border-radius: 999px;
-  background: var(--accent); color: #fff; font-weight: 800;
-}
-@media (prefers-color-scheme: dark) { .store .soon { color: #1d1830; } }
+.store .badge { display: inline-block; line-height: 0; }
+.store .badge img { width: 180px; height: 60px; }
 .store small { display: block; margin-top: 10px; color: var(--ink-soft); }
 
 .shots {
